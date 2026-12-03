@@ -8,7 +8,7 @@ Los formularios son una de las partes más importantes de un sitio web. Abarcan 
 
 ### Cómo funciona
 
-El formulario utiliza HTML5. El formulario puede ser enviado por CloudCannon o Netlify. El primero solo funciona en el hosting de CloudCannon. Puedes elegir entre mostrar marcadores de posición en las entradas o etiquetas encima. Hay dos campos especiales disponibles: un campo llamado 'nombre' (tipo 'texto') mostrará las casillas de entrada 'nombre' y 'apellido' en una línea. Un campo llamado 'dirección' (tipo 'texto') mostrará las casillas de entrada 'dirección', 'ciudad' y 'código postal'.
+El formulario utiliza HTML5. El formulario puede ser enviado por CloudCannon, Netlify o [Formhaven](https://formhaven.net/guides/hugo-contact-form). Formhaven funciona en cualquier hosting: crea un formulario en el panel de Formhaven y copia su ID en ‘formhaven_id’ (el destinatario se configura en Formhaven, así que ‘to’ no se usa). Puedes elegir entre mostrar marcadores de posición en las entradas o etiquetas encima. Hay dos campos especiales disponibles: un campo llamado 'nombre' (tipo 'texto') mostrará las casillas de entrada 'nombre' y 'apellido' en una línea. Un campo llamado 'dirección' (tipo 'texto') mostrará las casillas de entrada 'dirección', 'ciudad' y 'código postal'.
 
 Para crear un formulario, añade el siguiente código al front matter de tu página:
 
@@ -19,6 +19,7 @@ forms:
     subject: New submission!
     redirect: /
     form_engine: netlify
+    formhaven_id: YOUR_FORM_ID
     placeholders: false
     fields: 
       - name: name
@@ -76,6 +77,7 @@ params:
   form_engines:
     - netlify
     - cloudcannon
+    - formhaven
 ```
 
 Aviso: ten en cuenta que (todavía) no hay soporte para el campo de selección (dropdown). Ten en cuenta también que el soporte de los navegadores no es perfecto: el selector de fecha nativo de HTML5 no está disponible en todos los navegadores y la validación de HTML5 no funciona en IE9, Safari para escritorio ni Opera Mini.

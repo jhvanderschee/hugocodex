@@ -6,6 +6,10 @@
 {{ else if (eq $pageform.form_engine "cloudcannon") }}
     <form id="form{{ if (gt (.Scratch.Get "form") 0) }}_{{ .Scratch.Get "form" }}{{ end }}" class="form autofill" method="POST" action="{{ $pageform.redirect }}">
         <input type="hidden" name="_to" value="{{ $pageform.to }}">
+{{ else if (eq $pageform.form_engine "formhaven") }}
+    <form class="form autofill" method="POST" action="https://formhaven.net/f/{{ $pageform.formhaven_id }}">
+        <input type="hidden" name="_next" value="{{ $pageform.redirect | absURL }}">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 {{ end }}
 {{ range $pageform.fields }}
 

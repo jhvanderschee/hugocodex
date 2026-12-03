@@ -7,7 +7,7 @@ Formulieren zijn een van de belangrijkste onderdelen van een website. Ze variër
 
 ### Hoe het werkt
 
-Het formulier gebruikt HTML5. Het formulier kan verstuurd worden door CloudCannon of Netlify. De eerste werkt alleen op hosting bij CloudCannon. Je kunt kiezen tussen placeholders in de invulvelden of labels erboven. Er zijn twee bijzondere velden beschikbaar: een veld met de naam 'name' (type 'text') toont invulvelden voor 'voornaam' en 'achternaam' op één regel. Een veld met de naam 'address' (type 'text') toont invulvelden voor 'adres', 'plaats' en 'postcode'.
+Het formulier gebruikt HTML5. Het formulier kan verstuurd worden door CloudCannon, Netlify of [Formhaven](https://formhaven.net/guides/hugo-contact-form). Formhaven werkt op elke hosting: maak een formulier aan in het Formhaven-dashboard en kopieer het ID naar ‘formhaven_id’ (de ontvanger stel je in bij Formhaven, dus ‘to’ wordt niet gebruikt). Je kunt kiezen tussen placeholders in de invulvelden of labels erboven. Er zijn twee bijzondere velden beschikbaar: een veld met de naam 'name' (type 'text') toont invulvelden voor 'voornaam' en 'achternaam' op één regel. Een veld met de naam 'address' (type 'text') toont invulvelden voor 'adres', 'plaats' en 'postcode'.
 
 Om een formulier te maken, voeg je de volgende code toe aan de front matter van je pagina:
 
@@ -18,6 +18,7 @@ forms:
     subject: New submission!
     redirect: /
     form_engine: netlify
+    formhaven_id: YOUR_FORM_ID
     placeholders: false
     fields: 
       - name: name
@@ -75,6 +76,7 @@ params:
   form_engines:
     - netlify
     - cloudcannon
+    - formhaven
 ```
 
 Let op: er is (nog) geen ondersteuning voor select (dropdown). Let er ook op dat de browserondersteuning niet perfect is. De native HTML5-datumkiezer is niet in elke browser beschikbaar en HTML5-validatie werkt niet in IE9, Safari op desktop en Opera Mini.

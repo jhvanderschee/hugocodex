@@ -7,7 +7,7 @@ Forms are the most important parts of a websites. They range from simple contact
 
 ### How it works
 
-The form uses HTML5. The form can be submitted by CloudCannon or Netlify. The first only works on CloudCannon hosting. You can choose between showing placeholders in the inputs or labels above it. Two special fields are available: a field named ‘name’ (type ‘text’) will show ‘first name’ and ‘last name’ input boxes on one line. A field named ‘address’ (type ‘text’) will show ‘address’, ‘city’ and ‘postal code’ input boxes.
+The form uses HTML5. The form can be submitted by CloudCannon, Netlify or [Formhaven](https://formhaven.net/guides/hugo-contact-form). Formhaven works on any hosting: create a form in the Formhaven dashboard and copy its ID into ‘formhaven_id’ (the recipient is set in Formhaven, so ‘to’ is not used). You can choose between showing placeholders in the inputs or labels above it. Two special fields are available: a field named ‘name’ (type ‘text’) will show ‘first name’ and ‘last name’ input boxes on one line. A field named ‘address’ (type ‘text’) will show ‘address’, ‘city’ and ‘postal code’ input boxes.
 
 To create a form, add the following code to the front matter of your page:
 
@@ -18,6 +18,7 @@ forms:
     subject: New submission!
     redirect: /
     form_engine: netlify
+    formhaven_id: YOUR_FORM_ID
     placeholders: false
     fields: 
       - name: name
@@ -75,6 +76,7 @@ params:
   form_engines:
     - netlify
     - cloudcannon
+    - formhaven
 ```
 
 Disclaimer: Note that there is no select (dropdown) support (yet). Also note that browser support is not perfect. The native HTML5 date picker is not available in every browser and that HMTL5 validation does not work in IE9, Safari for desktop and Opera Mini.

@@ -10,38 +10,6 @@ document.addEventListener('DOMContentLoaded', function () {
     var gallery = [];
     var current = 0;
 
-<<<<<<< HEAD
-                el.addEventListener("click", function (event) {
-                    event.preventDefault();
-                    document.getElementById('lightbox').innerHTML = '<a id="close"></a><a id="next">&rsaquo;</a><a id="prev">&lsaquo;</a><div class="videoWrapperContainer"><div class="videoWrapper"><iframe src="https://player.vimeo.com/video/' + el.getAttribute('data-id') + '/?autoplay=1&byline=0&title=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div></div>';
-                    document.body.classList.add('lightbox_visible');
-
-                    //browsers like Safari only allow muted autoplay: then pause and let the visitor press play, so the video plays with sound
-                    if (typeof Vimeo !== 'undefined') {
-                        var player = new Vimeo.Player(document.querySelector('#lightbox iframe'));
-                        player.on('play', function checkMuted() {
-                            player.off('play', checkMuted);
-                            Promise.all([player.getMuted(), player.getVolume()]).then(function (values) {
-                                if (values[0] || values[1] == 0) {
-                                    player.pause();
-                                    player.setCurrentTime(0);
-                                    player.setMuted(false);
-                                    player.setVolume(1);
-                                }
-                            });
-                        });
-                    }
-
-                    setGallery(this);
-                });
-            }
-            else if (xmlhttp.status == 400) {
-                console.log('There was an error 400');
-            }
-            else {
-                console.log('something else other than 200 was returned');
-            }
-=======
     // the html of a link in the lightbox, or nothing for a link that opens normally
     function content(link) {
         var url = link.href;
@@ -54,7 +22,6 @@ document.addEventListener('DOMContentLoaded', function () {
             var start = url.match(/[?&](?:t|start)=(\d+)/);
             var end = url.match(/[?&]end=(\d+)/);
             return iframe('https://www.youtube.com/embed/' + youtube[1] + '?autoplay=1&rel=0' + (start ? '&start=' + start[1] : '') + (end ? '&end=' + end[1] : ''));
->>>>>>> dd015b8d44f444c44a8f24c17b30726798370a86
         }
         if (vimeo) {
             var hash = vimeo[2] || vimeo[3];
@@ -72,6 +39,23 @@ document.addEventListener('DOMContentLoaded', function () {
         current = (index + gallery.length) % gallery.length;
         lightbox.innerHTML = '<span id="close"></span>' + (gallery.length > 1 ? '<span id="prev">&lsaquo;</span><span id="next">&rsaquo;</span>' : '') + content(gallery[current]);
         if (!lightbox.open) lightbox.showModal();
+        // browsers like Safari only allow muted autoplay: then pause and let the visitor press play, so
+        // the video plays with sound
+        var frame = lightbox.querySelector('iframe[src*="player.vimeo.com"]');
+        if (frame && typeof Vimeo !== 'undefined') {
+            var player = new Vimeo.Player(frame);
+            player.on('play', function checkMuted() {
+                player.off('play', checkMuted);
+                Promise.all([player.getMuted(), player.getVolume()]).then(function (values) {
+                    if (values[0] || values[1] == 0) {
+                        player.pause();
+                        player.setCurrentTime(0);
+                        player.setMuted(false);
+                        player.setVolume(1);
+                    }
+                });
+            });
+        }
     }
 
     // a click on a link opens it, with the other links in its paragraph or list as the gallery. In
