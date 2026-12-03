@@ -9,6 +9,8 @@ Forms are the most important parts of a websites. They range from simple contact
 
 The form uses HTML5. The form can be submitted by CloudCannon, Netlify or [Formhaven](https://formhaven.net/guides/hugo-contact-form). Formhaven works on any hosting: create a form in the Formhaven dashboard and copy its ID into ‘formhaven_id’ (the recipient is set in Formhaven, so ‘to’ is not used). You can choose between showing placeholders in the inputs or labels above it. Two special fields are available: a field named ‘name’ (type ‘text’) will show ‘first name’ and ‘last name’ input boxes on one line. A field named ‘address’ (type ‘text’) will show ‘address’, ‘city’ and ‘postal code’ input boxes.
 
+Netlify and Formhaven forms get a hidden spam field (a honeypot) automatically: visitors do not see it, bots fill it in, and those submissions are dropped.
+
 To create a form, add the following code to the front matter of your page:
 
 ```

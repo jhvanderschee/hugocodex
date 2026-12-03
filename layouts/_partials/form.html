@@ -3,6 +3,7 @@
 {{ if (eq $pageform.form_engine "netlify") }}
     <form name="{{ .Title }} {{ if (gt (.Scratch.Get "form") 0) }}{{ .Scratch.Get "form" }}{{ end }}" class="form autofill" method="POST" action="{{ $pageform.redirect }}" data-netlify="true" netlify-honeypot="_gotcha">
         <input type="hidden" name="_to" value="{{ $pageform.to }}">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 {{ else if (eq $pageform.form_engine "cloudcannon") }}
     <form id="form{{ if (gt (.Scratch.Get "form") 0) }}_{{ .Scratch.Get "form" }}{{ end }}" class="form autofill" method="POST" action="{{ $pageform.redirect }}">
         <input type="hidden" name="_to" value="{{ $pageform.to }}">

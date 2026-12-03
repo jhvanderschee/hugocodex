@@ -9,6 +9,8 @@ Formulieren zijn een van de belangrijkste onderdelen van een website. Ze variër
 
 Het formulier gebruikt HTML5. Het formulier kan verstuurd worden door CloudCannon, Netlify of [Formhaven](https://formhaven.net/guides/hugo-contact-form). Formhaven werkt op elke hosting: maak een formulier aan in het Formhaven-dashboard en kopieer het ID naar ‘formhaven_id’ (de ontvanger stel je in bij Formhaven, dus ‘to’ wordt niet gebruikt). Je kunt kiezen tussen placeholders in de invulvelden of labels erboven. Er zijn twee bijzondere velden beschikbaar: een veld met de naam 'name' (type 'text') toont invulvelden voor 'voornaam' en 'achternaam' op één regel. Een veld met de naam 'address' (type 'text') toont invulvelden voor 'adres', 'plaats' en 'postcode'.
 
+Formulieren via Netlify en Formhaven krijgen automatisch een verborgen spamveld (een honeypot): bezoekers zien het niet, bots vullen het in en die inzendingen worden genegeerd.
+
 Om een formulier te maken, voeg je de volgende code toe aan de front matter van je pagina:
 
 ```
