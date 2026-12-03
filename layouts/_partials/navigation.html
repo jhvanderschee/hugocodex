@@ -1,6 +1,7 @@
 <div id="navigation">
   <div class="container">
       <a class="brand" href="{{ .Site.Home.RelPermalink }}"><img src="/img/icon-192x192.png" alt="Hugo logo"> Hugo Codex</a>
+      {{ partial "toggle-menu.html" . }}
       <div id="menu">
           <ul>
               {{ $pageURL := .Permalink }}
@@ -20,6 +21,5 @@
           </ul>
           <a href="http://gohugo.io/" class="btn" target="_blank" rel="noopener">{{ i18n "official_docs" }}</a>
       </div>
-      {{ partial "toggle-menu.html" . }}
   </div>
 </div>

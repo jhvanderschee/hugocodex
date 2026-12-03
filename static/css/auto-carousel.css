@@ -9,5 +9,5 @@
 .auto-carousel ol li {list-style: none; padding: 0 5px;}
 .auto-carousel ol li a {display: block; height: 10px; width: 10px; border: 2px solid white; background: transparent; border-radius: 100%;}
 .auto-carousel ol li.selected a {background: white;}
-.auto-carousel .prev, .auto-carousel .next {display: none; user-select:none; cursor: pointer; font-size: 50px; color: white; position: absolute; left: 0; padding: 25px 15px; top: 50%; transform: translateY(-50%); z-index: 9; line-height: 0; background: none; border: 0; border-radius: 0; width: auto; height: auto; font-family: inherit; font-weight: normal;}
+.auto-carousel .prev, .auto-carousel .next {display: none; user-select:none; cursor: pointer; font-size: 50px; color: white; position: absolute; left: 0; padding: 0 15px; top: 50%; transform: translateY(-50%); z-index: 9; line-height: 50px; background: none; border: 0; border-radius: 0; overflow: hidden; width: auto; height: auto; font-family: inherit; font-weight: normal;}
 .auto-carousel .next {left: auto; right: 0;}

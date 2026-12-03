@@ -84,15 +84,20 @@
     }
     function setConsentScrollPadding() {
         var notice = document.getElementById('consent-notice');
-        document.documentElement.style.scrollPaddingBottom = notice.offsetHeight ? notice.offsetHeight + 'px' : '';
+        var height = notice.offsetHeight ? notice.offsetHeight + 'px' : '';
+        document.documentElement.style.scrollPaddingBottom = height;
+        document.body.style.paddingBottom = height;
     }
     var consentOpener = null;
     function toggleConsentOverlay(open) {
         var overlay = document.getElementById('consent-overlay');
         overlay.classList.toggle('active', open);
-        Array.prototype.forEach.call(document.body.children, function(el) {
-            if (el !== overlay && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE') el.inert = open;
-        });
+        // make everything except the overlay (and its ancestors) inert
+        for (var node = overlay; node && node !== document.body; node = node.parentElement) {
+            Array.prototype.forEach.call(node.parentElement.children, function(el) {
+                if (el !== node && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE') el.inert = open;
+            });
+        }
         if (open) {
             consentOpener = document.activeElement;
             overlay.querySelector('input:not([disabled]), button').focus();
@@ -179,6 +184,14 @@
         if (!document.querySelector("#consent-overlay > div").contains(e.target)){
             toggleConsentOverlay(false);
         }
+    });
+    // keep the focused element (and its focus ring) clear of the fixed notice
+    document.addEventListener("focusin",function(e) {
+        var notice = document.getElementById('consent-notice');
+        if (!notice.offsetHeight || notice.contains(e.target)) return;
+        var rect = e.target.getBoundingClientRect();
+        var overlap = rect.bottom + 8 - notice.getBoundingClientRect().top;
+        if (overlap > 0) window.scrollBy({top: Math.min(overlap, Math.max(rect.top - 64, 0)), behavior: 'instant'});
     });
     document.addEventListener("keydown",function(e) {
         if (e.key === 'Escape' && document.getElementById('consent-overlay').classList.contains('active')) toggleConsentOverlay(false);

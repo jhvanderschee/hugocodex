@@ -1,4 +1,36 @@
-<a id="togglemenu" href="#togglemenu" onclick="document.body.classList.toggle('menuopen');">Menu<span><span></span><span></span><span></span></span></a>
+<button type="button" id="togglemenu" aria-expanded="false" aria-controls="menu">Menu<span><span></span><span></span><span></span></span></button>
+<script>
+(function() {
+    var button = document.getElementById('togglemenu');
+    var mobile = window.matchMedia('(max-width: 55rem)');
+    // everything outside the navigation, to make inert while the menu is open
+    function outside() {
+        var list = [], el = document.getElementById('navigation');
+        while (el && el !== document.body) {
+            Array.prototype.forEach.call(el.parentElement.children, function(sibling) {
+                if (sibling !== el && sibling.tagName !== 'SCRIPT' && sibling.tagName !== 'STYLE') list.push(sibling);
+            });
+            el = el.parentElement;
+        }
+        return list;
+    }
+    function setMenu(open) {
+        document.body.classList.toggle('menuopen', open);
+        button.setAttribute('aria-expanded', open);
+        outside().forEach(function(el) { el.inert = open; });
+    }
+    button.addEventListener('click', function() {
+        setMenu(!document.body.classList.contains('menuopen'));
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && document.body.classList.contains('menuopen')) {
+            setMenu(false);
+            button.focus();
+        }
+    });
+    mobile.addEventListener('change', function() { setMenu(false); });
+})();
+</script>
 
 <style>
 @keyframes span1 {
@@ -18,7 +50,7 @@
     100% { bottom: 50%; transform: rotate(-45deg) translateY(50%);}
 }
 
-#togglemenu {display: none;}
+#togglemenu {display: none; background: none; border: 0; border-radius: 0; padding: 0; width: auto; height: auto; font: inherit; color: #666666;}
 @media only screen and (max-width: 55rem) {
     #menu {display: none;}
     .menuopen #menu {display: block;}

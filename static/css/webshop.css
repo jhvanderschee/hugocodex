@@ -75,7 +75,7 @@ body.product .productpage > div:nth-child(2) {width: 43%;}
 body.product .productpage > div.text > * {margin-left: 6.66%;}
 
 .productimage {padding-bottom: 70%; background-size: cover; background-position: 50% 50%; display: block; position: relative;}
-.productimage > .overlay {position: absolute; width: 100%; padding-bottom: 70%;}
+.productimage > .overlay {position: absolute; left: 0; top: 0; width: 100%; padding-bottom: 70%;}
 
 body.product div.image > ul {display: flex; flex-wrap: wrap; margin-left: -1%;}
 body.product div.image > ul li {list-style: none; width: 24%; margin: 0 0 1% 1%;}
