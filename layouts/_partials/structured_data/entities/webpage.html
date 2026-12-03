@@ -1,0 +1,38 @@
+{{- /* The WebPage (<url>): WebPage, CollectionPage for a list, or `type` from `pages: <path>:` in
+       structured_data.yml, plus the types collectors add (.types). `about:` there lists references
+       (organization, website or a person id). .main is the page's main entity (a dict with @id). */ -}}
+{{- $p := .page -}}
+{{- $m := .m -}}
+{{- $root := .root -}}
+{{- $pc := index (.sd.pages | default dict) $p.RelPermalink | default dict -}}
+{{- $type := $pc.type | default (cond (or $p.IsPage $p.IsHome) "WebPage" "CollectionPage") -}}
+{{- $types := slice $type -}}
+{{- range .types -}}{{- if not (in $types .) -}}{{- $types = $types | append . -}}{{- end -}}{{- end -}}
+{{- $o := dict "@type" (cond (eq (len $types) 1) $type $types) "@id" $m.url "url" $m.url "name" ($m.title | plainify | htmlUnescape) "isPartOf" (dict "@id" (printf "%s#website" site.Home.Permalink)) "inLanguage" $m.lang -}}
+{{- if not (and (reflect.IsMap .main) (index .main "description")) -}}
+  {{- with $m.description -}}{{- $o = merge $o (dict "description" .) -}}{{- end -}}
+{{- end -}}
+{{- with $m.date_published -}}{{- $o = merge $o (dict "datePublished" .) -}}{{- end -}}
+{{- with $m.date_modified -}}{{- $o = merge $o (dict "dateModified" .) -}}{{- end -}}
+{{- if $m.image -}}
+  {{- $img := dict "@id" (printf "%s#primaryimage" $m.url) -}}
+  {{- $o = merge $o (dict "primaryImageOfPage" $img "image" $img) -}}
+{{- end -}}
+{{- if not $p.IsHome -}}{{- $o = merge $o (dict "breadcrumb" (dict "@id" (printf "%s#breadcrumb" $m.url))) -}}{{- end -}}
+{{- with $pc.about -}}
+  {{- $refs := slice -}}
+  {{- range . -}}
+    {{- if eq . "organization" -}}{{- $refs = $refs | append (dict "@id" (printf "%s/#organization" $root)) -}}
+    {{- else if eq . "website" -}}{{- $refs = $refs | append (dict "@id" (printf "%s#website" site.Home.Permalink)) -}}
+    {{- else -}}{{- $refs = $refs | append (dict "@id" (printf "%s/#person/%s" $root .)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $o = merge $o (dict "about" (cond (eq (len $refs) 1) (index $refs 0) $refs)) -}}
+{{- end -}}
+{{- /* the main entity: a node (referenced by its @id) or, from a collector, a list of nodes (inline) */ -}}
+{{- with .main -}}
+  {{- if reflect.IsSlice . -}}{{- $o = merge $o (dict "mainEntity" .) -}}
+  {{- else -}}{{- with index . "@id" -}}{{- $o = merge $o (dict "mainEntity" (dict "@id" .)) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $o -}}

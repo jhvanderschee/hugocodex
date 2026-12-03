@@ -1,0 +1,7 @@
+{{- /* A front matter value by a (dotted) key, e.g. "image" or "header.image": (dict "page" <page> "key" <key>).
+       Returns the value, or nothing when a step of the path is missing. */ -}}
+{{- $v := .page.Params -}}
+{{- range split (string .key) "." -}}
+  {{- if reflect.IsMap $v -}}{{- $v = index $v . -}}{{- else -}}{{- $v = "" -}}{{- end -}}
+{{- end -}}
+{{- return $v -}}

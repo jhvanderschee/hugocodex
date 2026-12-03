@@ -1,0 +1,64 @@
+{{- /* The schema.org JSON-LD of a page, as one @graph in one <script>. The only call from the site:
+       {{ partial "structured_data/head.html" . }} in the <head>. Built from page-meta (the page's meta chain)
+       and data/<lang>/structured_data.yml, then the page's own `structured_data:` pasted JSON-LD merged over it
+       on @id (merge.html). Pages that are noindex get none. See tools/structured-data-documentation.md. */ -}}
+{{- $m := partial "structured_data/page-meta.html" . -}}
+{{- if not $m.noindex -}}
+{{- $sd := partial "structured_data/config.html" . -}}
+{{- $root := strings.TrimSuffix "/" site.BaseURL -}}
+{{- /* the organization and persons in full only on the pages in `full_entities_on:` (all pages without it);
+       elsewhere a compact node (@id, name, url) that points to them */ -}}
+{{- $full := or (not $sd.full_entities_on) (in $sd.full_entities_on .RelPermalink) -}}
+{{- $ctx := dict "page" . "sd" $sd "m" $m "root" $root "full" $full -}}
+
+{{- /* collectors: `collectors:` maps a collector (collect/<name>.html) to `all` (every page), to
+       {sections: [<content sections>]} (the pages of those sections) or to the `_type` names of the page
+       sections (front matter `sections:`) it reads */ -}}
+{{- $types := slice -}}
+{{- $mainEntity := "" -}}
+{{- $extra := slice -}}
+{{- $orgAdd := dict -}}
+{{- $sectionTypes := slice -}}
+{{- range .Params.sections -}}{{- with ._type -}}{{- $sectionTypes = $sectionTypes | append . -}}{{- end -}}{{- end -}}
+{{- range $name, $on := $sd.collectors -}}
+  {{- $run := false -}}
+  {{- if eq $on "all" -}}{{- $run = true -}}
+  {{- else if reflect.IsMap $on -}}{{- $run = in ($on.sections | default slice) $.Section -}}
+  {{- else -}}{{- range $on -}}{{- if in $sectionTypes . -}}{{- $run = true -}}{{- end -}}{{- end -}}
+  {{- end -}}
+  {{- if $run -}}
+    {{- with partial (printf "structured_data/collect/%s.html" $name) $ctx -}}
+      {{- with .types -}}{{- $types = $types | append . -}}{{- end -}}
+      {{- with .main_entity -}}{{- $mainEntity = . -}}{{- end -}}
+      {{- with .entities -}}{{- $extra = $extra | append . -}}{{- end -}}
+      {{- with .organization -}}{{- $orgAdd = merge $orgAdd . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* the main entity of a page type (page_types: <section>: {entity, type, ...}) */ -}}
+{{- $main := dict -}}
+{{- if .IsPage -}}
+  {{- with index ($sd.page_types | default dict) .Section -}}
+    {{- with .entity -}}
+      {{- $main = partial (printf "structured_data/entities/%s.html" .) $ctx | default dict -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (not $mainEntity) $main -}}{{- $mainEntity = $main -}}{{- end -}}
+
+{{- $graph := slice (partial "structured_data/entities/organization.html" (merge $ctx (dict "add" $orgAdd))) -}}
+{{- range $sd.persons -}}
+  {{- with partial "structured_data/entities/person.html" (merge $ctx (dict "person" .)) -}}{{- $graph = $graph | append . -}}{{- end -}}
+{{- end -}}
+{{- $graph = $graph | append (partial "structured_data/entities/website.html" $ctx) -}}
+{{- $graph = $graph | append (partial "structured_data/entities/webpage.html" (merge $ctx (dict "types" $types "main" $mainEntity))) -}}
+{{- with partial "structured_data/entities/primaryimage.html" $ctx -}}{{- $graph = $graph | append . -}}{{- end -}}
+{{- with partial "structured_data/entities/breadcrumb.html" $ctx -}}{{- $graph = $graph | append . -}}{{- end -}}
+{{- with $main -}}{{- $graph = $graph | append . -}}{{- end -}}
+{{- range $extra -}}{{- $graph = $graph | append . -}}{{- end -}}
+
+{{- $graph = partial "structured_data/merge.html" (dict "page" . "graph" $graph) -}}
+{{- $json := replace (jsonify (dict "noHTMLEscape" true) (dict "@context" "https://schema.org" "@graph" $graph)) "</" `<\/` }}
+<script type="application/ld+json">{{ $json | safeJS }}</script>
+{{- end -}}

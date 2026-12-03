@@ -4,7 +4,7 @@ translationKey: formhaven-added-to-form-builder
 date: 2026-12-03
 ---
 
-De [formulierbouwer](/nl/uitbreidingen/form-builder/) had altijd CloudCannon of Netlify nodig om formulieren te versturen. Nu kun je ook kiezen voor [Formhaven](https://formhaven.net/guides/hugo-contact-form), dat op elke hosting werkt. Maak een formulier aan in Formhaven, zet `form_engine: formhaven`, plak het formulier-ID in `formhaven_id` en klaar. Spambots worden tegengehouden door een verborgen honeypot-veld, en bezoekers gaan na het versturen naar je `redirect`-pagina.
+De [formulierbouwer](/nl/uitbreidingen/form-builder/) had altijd CloudCannon of Netlify nodig om formulieren te versturen. Nu kun je ook kiezen voor [Formhaven](https://formhaven.net/guides/hugo-contact-form), dat op elke hosting werkt. Maak een formulier aan in Formhaven, zet `form_engine: formhaven`, plak het formulier-ID in `to` en klaar. Spambots worden tegengehouden door een verborgen honeypot-veld, en bezoekers gaan na het versturen naar je `redirect`-pagina.
 
 Formhaven kost €1 per formulier per maand (€0,50 vanaf het 11e formulier), met een minimum van €5 per maand voor 5 formulieren en 5.000 inzendingen. Er is geen gratis abonnement, maar je kunt het 14 dagen proberen zonder creditcard.
 

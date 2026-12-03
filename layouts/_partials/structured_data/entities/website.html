@@ -1,0 +1,7 @@
+{{- /* The WebSite of the page's language (<home>#website), from `website:` in structured_data.yml. */ -}}
+{{- $c := .sd.website | default dict -}}
+{{- $home := site.Home.Permalink -}}
+{{- $o := dict "@type" "WebSite" "@id" (printf "%s#website" $home) "url" $home "name" ($c.name | default site.Title) "publisher" (dict "@id" (printf "%s/#organization" .root)) "inLanguage" .m.lang -}}
+{{- with $c.description | default site.Params.description -}}{{- $o = merge $o (dict "description" .) -}}{{- end -}}
+{{- with $c.alternate_name -}}{{- $o = merge $o (dict "alternateName" .) -}}{{- end -}}
+{{- return $o -}}

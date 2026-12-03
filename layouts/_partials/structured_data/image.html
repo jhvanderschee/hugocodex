@@ -1,0 +1,15 @@
+{{- /* An ImageObject for a path or url: (dict "src" <path> "id" <@id or ""> "caption" <text or "">).
+       Width and height when the file is a raster image in the assets (assetDir). */ -}}
+{{- $src := string .src -}}
+{{- $u := partial "structured_data/url.html" $src -}}
+{{- $o := dict "@type" "ImageObject" "url" $u "contentUrl" $u -}}
+{{- with .id -}}{{- $o = merge $o (dict "@id" .) -}}{{- end -}}
+{{- with .caption -}}{{- $o = merge $o (dict "caption" .) -}}{{- end -}}
+{{- if not (or (hasPrefix $src "http://") (hasPrefix $src "https://")) -}}
+  {{- with resources.Get (strings.TrimPrefix "/" $src) -}}
+    {{- if in (slice "png" "jpeg" "gif" "webp") .MediaType.SubType -}}
+      {{- $o = merge $o (dict "width" .Width "height" .Height) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $o -}}

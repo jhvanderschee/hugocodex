@@ -1,0 +1,77 @@
+{{- /* The one meta chain of a page: the <head> tags and the JSON-LD graph read only this dict.
+       Order per field: the front matter overrides (`meta:`, or the key in mappings.meta_from: title,
+       description, image, noindex) -> the page's own fields (mappings.headline_from, description_from and
+       image_from in structured_data.yml, dotted keys such as header.image allowed) -> `fallbacks:` in
+       structured_data.yml. Fields without a source are left out, never empty strings. Usage:
+       {{ $m := partial "structured_data/page-meta.html" . }} */ -}}
+{{- $sd := partial "structured_data/config.html" . -}}
+{{- $fb := $sd.fallbacks | default dict -}}
+{{- $map := $sd.mappings | default dict -}}
+{{- $ov := index .Params ($map.meta_from | default "meta") -}}
+{{- if not (reflect.IsMap $ov) -}}{{- $ov = dict -}}{{- end -}}
+{{- $m := dict "url" .Permalink "name" (.Title | plainify | htmlUnescape) "lang" .Language.Lang -}}
+
+{{- /* title: what the <title> starts with; title_override: true when it came from the overrides */ -}}
+{{- $m = merge $m (dict "title" ($ov.title | default .Params.seo_title | default .Title) "title_override" (not (not (or $ov.title .Params.seo_title)))) -}}
+
+{{- /* headline: the page's visible title (its h1), the first of mappings.headline_from that is set */ -}}
+{{- range $map.headline_from -}}
+  {{- if not $m.headline -}}
+    {{- with partial "structured_data/param.html" (dict "page" $ "key" .) -}}
+      {{- with string . | plainify | htmlUnescape | replaceRE "\u00ad" "" | strings.TrimSpace -}}{{- $m = merge $m (dict "headline" .) -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* description: the override, else the first of mappings.description_from that is set, else the summary
+       as plain text, else the fallback, else the site's description. description_source says which:
+       override, field, summary or fallback (a <head> may shorten a summary, not a written description) */ -}}
+{{- $desc := "" -}}
+{{- $src := "fallback" -}}
+{{- with $ov.description -}}
+  {{- $desc = htmlUnescape (string . | plainify | replaceRE `\s+` " " | strings.TrimSpace) -}}{{- $src = "override" -}}
+{{- else -}}
+  {{- range $map.description_from -}}
+    {{- if not $desc -}}
+      {{- with partial "structured_data/param.html" (dict "page" $ "key" .) -}}
+        {{- $desc = htmlUnescape (string . | plainify | replaceRE `\s+` " " | strings.TrimSpace) -}}
+        {{- if $desc -}}{{- $src = "field" -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $desc -}}
+    {{- with .Summary -}}
+      {{- /* without svgs, forms and what mappings.description_strip (a regular expression) matches */ -}}
+      {{- $html := replaceRE `(?s)<svg.*?</svg>|<form.*?(?:</form>|$)` "" . -}}
+      {{- with $map.description_strip -}}{{- $html = replaceRE . "" $html -}}{{- end -}}
+      {{- $desc = htmlUnescape ($html | plainify | replaceRE `\s+` " " | strings.TrimSpace) -}}
+      {{- if $desc -}}{{- $src = "summary" -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $desc -}}{{- $desc = $fb.description | default site.Params.description -}}{{- end -}}
+{{- with $desc -}}{{- $m = merge $m (dict "description" (replaceRE "\u00ad" "" .) "description_source" $src) -}}{{- end -}}
+
+{{- /* image: the override, else the first of mappings.image_from that is set (a path or a full url) */ -}}
+{{- $img := $ov.image -}}
+{{- if not $img -}}
+  {{- range ($map.image_from | default (slice "image")) -}}
+    {{- if not $img -}}{{- $img = partial "structured_data/param.html" (dict "page" $ "key" .) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $img = $img | default $fb.image -}}
+{{- with $img -}}{{- $m = merge $m (dict "image" .) -}}{{- end -}}
+
+{{- /* dates, only for pages that carry one */ -}}
+{{- if and .IsPage (not .Date.IsZero) -}}
+  {{- $m = merge $m (dict "date_published" (.Date.Format "2006-01-02T15:04:05-07:00")) -}}
+  {{- if not .Lastmod.IsZero -}}
+    {{- $m = merge $m (dict "date_modified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* noindex: no graph for these (front matter noindex or robots, the override's noindex, or a path in `exclude:`) */ -}}
+{{- $noindex := or .Draft .Params.noindex $ov.noindex (in (string .Params.robots) "noindex") (in ($sd.exclude | default slice) .RelPermalink) -}}
+{{- $m = merge $m (dict "noindex" (not (not $noindex))) -}}
+
+{{- return $m -}}

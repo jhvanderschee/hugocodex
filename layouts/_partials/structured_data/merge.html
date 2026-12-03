@@ -1,0 +1,52 @@
+{{- /* Merges the page's own JSON-LD (front matter `structured_data:`) over the generated graph (.graph).
+       structured_data: {structured_data_json: <json>} or a list of such items (as a CMS may store it);
+       structured_data_json may also be a list of json strings. A json string is one node, a list of nodes,
+       or an object with @graph. A node with an @id in the graph replaces that node whole, in its place;
+       a node with a new or no @id is added at the end; @context is dropped. Broken json gives a warning
+       and is skipped: the build never fails on it. Returns the graph. */ -}}
+{{- $graph := .graph -}}
+{{- $p := .page -}}
+{{- $sd := $p.Params.structured_data -}}
+{{- $items := cond (reflect.IsSlice $sd) $sd (cond (reflect.IsMap $sd) (slice $sd) slice) -}}
+{{- $strings := slice -}}
+{{- range $items -}}
+  {{- if reflect.IsMap . -}}
+    {{- with .structured_data_json -}}
+      {{- if reflect.IsSlice . -}}{{- range . -}}{{- $strings = $strings | append (string .) -}}{{- end -}}
+      {{- else -}}{{- $strings = $strings | append (string .) -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $strings -}}
+  {{- $s := strings.TrimSpace . -}}
+  {{- if $s -}}
+    {{- $r := try (transform.Unmarshal $s) -}}
+    {{- if or $r.Err (not (or (reflect.IsMap $r.Value) (reflect.IsSlice $r.Value))) (not (or (hasPrefix $s "{") (hasPrefix $s "["))) -}}
+      {{- warnf "structured_data: %s: the pasted JSON-LD is not valid JSON, left out (%v)" $p.File.Path ($r.Err | default "not a JSON object or array") -}}
+    {{- else -}}
+      {{- $nodes := $r.Value -}}
+      {{- if reflect.IsMap $nodes -}}
+        {{- $nodes = cond (isset $nodes "@graph") (index $nodes "@graph") (slice $nodes) -}}
+      {{- end -}}
+      {{- range $nodes -}}
+        {{- if reflect.IsMap . -}}
+          {{- $node := dict -}}
+          {{- range $k, $v := . -}}{{- if ne $k "@context" -}}{{- $node = merge $node (dict $k $v) -}}{{- end -}}{{- end -}}
+          {{- $id := index $node "@id" -}}
+          {{- $found := false -}}
+          {{- $new := slice -}}
+          {{- range $graph -}}
+            {{- if and $id (eq (index . "@id") $id) -}}
+              {{- $new = $new | append $node -}}{{- $found = true -}}
+            {{- else -}}
+              {{- $new = $new | append . -}}
+            {{- end -}}
+          {{- end -}}
+          {{- if not $found -}}{{- $new = $new | append $node -}}{{- end -}}
+          {{- $graph = $new -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $graph -}}

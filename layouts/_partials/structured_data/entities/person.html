@@ -1,0 +1,24 @@
+{{- /* A Person (/#person/<id>) from the `persons:` registry in structured_data.yml (.person). An item with
+       is_organization: true is not a Person (its author links go to /#organization): returns nothing. */ -}}
+{{- $p := .person -}}
+{{- $root := .root -}}
+{{- if and $p.id $p.name (not $p.is_organization) -}}
+  {{- $o := dict "@type" "Person" "@id" (printf "%s/#person/%s" $root $p.id) "name" $p.name -}}
+  {{- if not $.full -}}
+    {{- with $p.url -}}{{- $o = merge $o (dict "url" (partial "structured_data/url.html" .)) -}}{{- end -}}
+    {{- return $o -}}
+  {{- end -}}
+  {{- with $p.job_title -}}{{- $o = merge $o (dict "jobTitle" .) -}}{{- end -}}
+  {{- with $p.description -}}{{- $o = merge $o (dict "description" .) -}}{{- end -}}
+  {{- with $p.url -}}{{- $o = merge $o (dict "url" (partial "structured_data/url.html" .)) -}}{{- end -}}
+  {{- with $p.email -}}{{- $o = merge $o (dict "email" .) -}}{{- end -}}
+  {{- with $p.telephone -}}{{- $o = merge $o (dict "telephone" .) -}}{{- end -}}
+  {{- with $p.image -}}{{- $o = merge $o (dict "image" (partial "structured_data/image.html" (dict "src" . "caption" $p.name))) -}}{{- end -}}
+  {{- with $p.alumni_of -}}{{- $o = merge $o (dict "alumniOf" (dict "@type" "CollegeOrUniversity" "name" .)) -}}{{- end -}}
+  {{- with $p.knows_about -}}{{- $o = merge $o (dict "knowsAbout" .) -}}{{- end -}}
+  {{- with $p.knows_language -}}{{- $o = merge $o (dict "knowsLanguage" .) -}}{{- end -}}
+  {{- with $p.same_as -}}{{- $o = merge $o (dict "sameAs" .) -}}{{- end -}}
+  {{- if $p.works_for_organization -}}{{- $o = merge $o (dict "worksFor" (dict "@id" (printf "%s/#organization" $root))) -}}{{- end -}}
+  {{- return $o -}}
+{{- end -}}
+{{- return dict -}}

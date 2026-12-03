@@ -5,24 +5,24 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     
-    <title>{{ .Title }} | {{ .Site.Title }}</title>
-    {{ if ne .Layout "home" }}
-      <meta name="description" content="{{ .Summary | plainify }}">
-    {{ else }}
-      <meta name="description" content="{{ $.Site.Params.description }}">
-    {{ end }}
+    {{- /* One meta chain for the <head>, the JSON-LD, llms.txt and meta.json: structured_data/page-meta.html
+           (the `meta:` override, the summary, the fallbacks in data/<lang>/structured_data.yml).
+           See tools/structured-data-documentation.md. */ -}}
+    {{- $m := partial "structured_data/page-meta.html" . }}
+    <title>{{ if $m.title_override }}{{ $m.title }}{{ else }}{{ $m.title }} | {{ .Site.Title }}{{ end }}</title>
+    {{ with $m.description }}<meta name="description" content="{{ . }}">{{ end }}
 
     {{- /* Always point at the html output, so the 'simple' rendering of a page
            refers to the regular one instead of to itself. */ -}}
     {{- $canonical := .Permalink -}}
     {{- with .OutputFormats.Get "html" -}}{{- $canonical = .Permalink -}}{{- end }}
 
-    <meta property="og:title" content="{{ .Title }}"/>
+    <meta property="og:title" content="{{ $m.title }}"/>
     <meta property="og:url" content="{{ $canonical }}"/>
-    <meta property="og:type" content="article">
-    {{ if .Params.image }}<meta property="og:image" content="{{ .Site.BaseURL }}{{ .Params.image }}" />{{ end }}
+    <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+    {{ with $m.image }}<meta property="og:image" content="{{ partial "structured_data/url.html" . }}" />{{ end }}
     <meta property="og:site_name" content="{{ .Site.Title }}"/>
-    <meta property="og:description" content="{{ if .Summary }}{{ .Summary | plainify }}{{ else }}{{ $.Site.Params.description }}{{ end }}"/>
+    {{ with $m.description }}<meta property="og:description" content="{{ . }}"/>{{ end }}
 
     <link rel="shortcut icon" type="image/png" href="/img/icon-192x192.png">
     <link rel="shortcut icon" sizes="196x196" href="/img/icon-192x192.png">
@@ -48,6 +48,11 @@
     {{ with .OutputFormats.Get "rss" -}}
       {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
     {{ end -}}
+    {{- /* the page's text as Markdown, and its JSON-LD; only on the html output (not on 'simple') */ -}}
+    {{- if eq .Permalink $canonical }}
+    {{ with .OutputFormats.Get "markdown" }}<link rel="alternate" type="text/markdown" href="{{ .Permalink }}">{{ end }}
+    {{ partial "structured_data/head.html" . }}
+    {{- end }}
 
   </head>
   <body id="top" class="

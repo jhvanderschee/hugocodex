@@ -1,0 +1,16 @@
+{{- /* The BreadcrumbList (<url>#breadcrumb) of every page but the home page: home, the sections above it
+       that have a page of their own (an _index file; a section without one is not a page to go to), the page. */ -}}
+{{- $p := .page -}}
+{{- if not $p.IsHome -}}
+  {{- $crumbs := slice site.Home -}}
+  {{- range $p.Ancestors.Reverse -}}
+    {{- if and (not .IsHome) .File -}}{{- $crumbs = $crumbs | append . -}}{{- end -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append $p -}}
+  {{- $items := slice -}}
+  {{- range $i, $c := $crumbs -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" (cond $c.IsHome site.Title ($c.Title | plainify | htmlUnescape)) "item" $c.Permalink) -}}
+  {{- end -}}
+  {{- return dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" $.m.url) "itemListElement" $items -}}
+{{- end -}}
+{{- return dict -}}

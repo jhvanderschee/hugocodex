@@ -1,0 +1,7 @@
+{{- /* An absolute url for a path or url: full urls stay, paths get the site root (no language prefix,
+       so pass /nl/... where meant). Usage: partial "structured_data/url.html" "/img/logo.png" */ -}}
+{{- $u := string . -}}
+{{- if not (or (hasPrefix $u "http://") (hasPrefix $u "https://")) -}}
+  {{- $u = printf "%s/%s" (strings.TrimSuffix "/" site.BaseURL) (strings.TrimPrefix "/" $u) -}}
+{{- end -}}
+{{- return $u -}}

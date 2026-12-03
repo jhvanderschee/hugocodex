@@ -1,0 +1,5 @@
+{{- /* The page's image (<url>#primaryimage), when page-meta has one. */ -}}
+{{- with .m.image -}}
+  {{- return partial "structured_data/image.html" (dict "src" . "id" (printf "%s#primaryimage" $.m.url)) -}}
+{{- end -}}
+{{- return dict -}}

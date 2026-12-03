@@ -1,0 +1,7 @@
+{{- /* structured_data.yml of the page's language (data/<lang>/structured_data.yml), or an empty dict:
+       the graph is valid without it, only poorer. */ -}}
+{{- $sd := dict -}}
+{{- with index hugo.Data .Language.Lang -}}
+  {{- with index . "structured_data" -}}{{- $sd = . -}}{{- end -}}
+{{- end -}}
+{{- return $sd -}}

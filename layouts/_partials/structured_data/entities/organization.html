@@ -1,0 +1,48 @@
+{{- /* The Organization (/#organization), from `organization:` in structured_data.yml, plus what the
+       collectors add (.add, already in schema.org form). Without a yml: name and url of the site. */ -}}
+{{- $c := .sd.organization | default dict -}}
+{{- $root := .root -}}
+{{- $name := $c.name | default site.Title -}}
+{{- $o := dict "@type" ($c.type | default "Organization") "@id" (printf "%s/#organization" $root) "name" $name "url" (printf "%s/" $root) -}}
+{{- /* compact (not a page in full_entities_on): only the address besides, which a LocalBusiness type needs */ -}}
+{{- if not .full -}}
+  {{- with .add -}}{{- with .address -}}{{- $o = merge $o (dict "address" .) -}}{{- end -}}{{- end -}}
+  {{- return $o -}}
+{{- end -}}
+{{- with $c.legal_name -}}{{- $o = merge $o (dict "legalName" .) -}}{{- end -}}
+{{- with $c.alternate_name -}}{{- $o = merge $o (dict "alternateName" .) -}}{{- end -}}
+{{- with $c.description -}}{{- $o = merge $o (dict "description" .) -}}{{- end -}}
+{{- with $c.email -}}{{- $o = merge $o (dict "email" .) -}}{{- end -}}
+{{- with $c.telephone -}}{{- $o = merge $o (dict "telephone" .) -}}{{- end -}}
+{{- with $c.founding_date -}}{{- $o = merge $o (dict "foundingDate" (string .)) -}}{{- end -}}
+{{- with $c.vat_id -}}{{- $o = merge $o (dict "vatID" .) -}}{{- end -}}
+{{- with $c.price_range -}}{{- $o = merge $o (dict "priceRange" .) -}}{{- end -}}
+{{- with $c.knows_about -}}{{- $o = merge $o (dict "knowsAbout" .) -}}{{- end -}}
+{{- with $c.knows_language -}}{{- $o = merge $o (dict "knowsLanguage" .) -}}{{- end -}}
+{{- with $c.area_served -}}{{- $o = merge $o (dict "areaServed" .) -}}{{- end -}}
+{{- with $c.same_as -}}{{- $o = merge $o (dict "sameAs" .) -}}{{- end -}}
+{{- with $c.logo -}}
+  {{- $logo := partial "structured_data/image.html" (dict "src" . "id" (printf "%s/#logo" $root) "caption" $name) -}}
+  {{- $o = merge $o (dict "logo" $logo "image" (dict "@id" (printf "%s/#logo" $root))) -}}
+{{- end -}}
+{{- with $c.founders -}}
+  {{- $f := slice -}}
+  {{- range . -}}{{- $f = $f | append (dict "@id" (printf "%s/#person/%s" $root .)) -}}{{- end -}}
+  {{- $o = merge $o (dict "founder" $f) -}}
+{{- end -}}
+{{- with $c.address -}}
+  {{- $a := dict "@type" "PostalAddress" -}}
+  {{- with .street -}}{{- $a = merge $a (dict "streetAddress" .) -}}{{- end -}}
+  {{- with .postal_code -}}{{- $a = merge $a (dict "postalCode" .) -}}{{- end -}}
+  {{- with .locality -}}{{- $a = merge $a (dict "addressLocality" .) -}}{{- end -}}
+  {{- with .region -}}{{- $a = merge $a (dict "addressRegion" .) -}}{{- end -}}
+  {{- with .country -}}{{- $a = merge $a (dict "addressCountry" .) -}}{{- end -}}
+  {{- $o = merge $o (dict "address" $a) -}}
+{{- end -}}
+{{- with $c.identifiers -}}
+  {{- $ids := slice -}}
+  {{- range . -}}{{- if and .name .value -}}{{- $ids = $ids | append (dict "@type" "PropertyValue" "propertyID" .name "value" (string .value)) -}}{{- end -}}{{- end -}}
+  {{- with $ids -}}{{- $o = merge $o (dict "identifier" .) -}}{{- end -}}
+{{- end -}}
+{{- with .add -}}{{- $o = merge $o . -}}{{- end -}}
+{{- return $o -}}

@@ -1,0 +1,46 @@
+{{- /* The page's article (<url>#article) of a page type with entity: article; `type` sets the @type
+       (Article, BlogPosting, CreativeWork, ...). Options in page_types: author: organization (the work is
+       the organization's), url_from: <front matter key> (the work's own url, e.g. a website that was built).
+       Authors: mappings.author_from (a key holding a name/id or a list of them), resolved against `persons:`;
+       none -> mappings.default_author; an unknown name is left out. */ -}}
+{{- $p := .page -}}
+{{- $m := .m -}}
+{{- $root := .root -}}
+{{- $sd := .sd -}}
+{{- $pt := index $sd.page_types $p.Section -}}
+{{- $map := $sd.mappings | default dict -}}
+{{- $id := printf "%s#article" $m.url -}}
+{{- $name := $m.headline | default ($p.Title | plainify | htmlUnescape) -}}
+{{- $o := dict "@type" ($pt.type | default "Article") "@id" $id "headline" (truncate 110 "…" $name | htmlUnescape) "isPartOf" (dict "@id" $m.url) "mainEntityOfPage" (dict "@id" $m.url) "publisher" (dict "@id" (printf "%s/#organization" $root)) "inLanguage" $m.lang -}}
+{{- with $m.description -}}{{- $o = merge $o (dict "description" .) -}}{{- end -}}
+{{- with $m.date_published -}}{{- $o = merge $o (dict "datePublished" .) -}}{{- end -}}
+{{- with $m.date_modified -}}{{- $o = merge $o (dict "dateModified" .) -}}{{- end -}}
+{{- if $m.image -}}{{- $o = merge $o (dict "image" (dict "@id" (printf "%s#primaryimage" $m.url))) -}}{{- end -}}
+{{- with $pt.url_from -}}{{- with index $p.Params . -}}{{- $o = merge $o (dict "url" (partial "structured_data/url.html" .)) -}}{{- end -}}{{- end -}}
+{{- if in (slice "Article" "BlogPosting" "NewsArticle" "TechArticle") ($pt.type | default "Article") -}}
+  {{- $o = merge $o (dict "wordCount" $p.WordCount) -}}
+{{- end -}}
+
+{{- /* author */ -}}
+{{- $authors := slice -}}
+{{- if eq $pt.author "organization" -}}
+  {{- $authors = slice (dict "@id" (printf "%s/#organization" $root)) -}}
+{{- else -}}
+  {{- $names := slice -}}
+  {{- with $map.author_from -}}{{- with index $p.Params . -}}{{- $names = cond (reflect.IsSlice .) . (slice .) -}}{{- end -}}{{- end -}}
+  {{- if not $names -}}{{- with $map.default_author -}}{{- $names = slice . -}}{{- end -}}{{- end -}}
+  {{- range $names -}}
+    {{- $n := string . -}}
+    {{- range $sd.persons -}}
+      {{- if or (eq .id $n) (eq .name $n) -}}
+        {{- if .is_organization -}}
+          {{- $authors = $authors | append (dict "@id" (printf "%s/#organization" $root)) -}}
+        {{- else -}}
+          {{- $authors = $authors | append (dict "@id" (printf "%s/#person/%s" $root .id)) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $authors -}}{{- $o = merge $o (dict "author" (cond (eq (len .) 1) (index . 0) .)) -}}{{- end -}}
+{{- return $o -}}

@@ -1,0 +1,10 @@
+{{- /* The service a page offers (<url>#service), for a page type with entity: service; provided by the
+       organization. Options in page_types: type (default Service), area_served. */ -}}
+{{- $p := .page -}}
+{{- $m := .m -}}
+{{- $pt := index .sd.page_types $p.Section -}}
+{{- $o := dict "@type" ($pt.type | default "Service") "@id" (printf "%s#service" $m.url) "name" ($p.Title | plainify | htmlUnescape) "url" $m.url "provider" (dict "@id" (printf "%s/#organization" .root)) "mainEntityOfPage" (dict "@id" $m.url) -}}
+{{- with $m.description -}}{{- $o = merge $o (dict "description" .) -}}{{- end -}}
+{{- with $pt.area_served -}}{{- $o = merge $o (dict "areaServed" .) -}}{{- end -}}
+{{- if $m.image -}}{{- $o = merge $o (dict "image" (dict "@id" (printf "%s#primaryimage" $m.url))) -}}{{- end -}}
+{{- return $o -}}
