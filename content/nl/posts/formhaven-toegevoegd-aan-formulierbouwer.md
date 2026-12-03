@@ -8,6 +8,6 @@ De [formulierbouwer](/nl/uitbreidingen/form-builder/) had altijd CloudCannon of 
 
 Formhaven kost €1 per formulier per maand (€0,50 vanaf het 11e formulier), met een minimum van €5 per maand voor 5 formulieren en 5.000 inzendingen. Er is geen gratis abonnement, maar je kunt het 14 dagen proberen zonder creditcard.
 
-LET OP: Formhaven is van een Nederlands bedrijf en slaat inzendingen op servers in Duitsland op, maar elke inzending gaat twee keer langs Cloudflare: één keer op weg naar Formhaven, omdat Cloudflare Formhaven beschermt tegen aanvallen, en één keer als Cloudflare de e-mail met de ingevulde velden verstuurt. Cloudflare is een Amerikaans bedrijf, dus Formhaven beroept zich hiervoor op het EU-US Data Privacy Framework. Dat framework wordt aangevochten bij het Europese Hof van Justitie, en de twee voorgangers (Safe Harbor en Privacy Shield) zijn door het Hof ongeldig verklaard. Heb je AVG-proof formulieren nodig, [neem dan contact met me op](mailto:joost@vdschee.nl).
+Formhaven is van een Nederlands bedrijf en slaat inzendingen op servers in Duitsland op. Inzendingen komen bij geen enkel Amerikaans bedrijf langs, ook niet onderweg: verkeer loopt via bunny.net (Slovenië, alleen Europese routering) en notificatiemails worden verstuurd door Scaleway (Parijs). Zie de [lijst met subverwerkers](https://formhaven.net/legal/subprocessors).
 
 Veel programmeerplezier!

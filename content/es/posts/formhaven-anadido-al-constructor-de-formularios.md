@@ -8,6 +8,6 @@ El [constructor de formularios](/es/complementos/form-builder/) siempre necesita
 
 Formhaven cuesta 1 € por formulario al mes (0,50 € a partir del formulario 11), con un mínimo de 5 € al mes por 5 formularios y 5.000 envíos. No hay plan gratuito, pero puedes probarlo 14 días sin tarjeta de crédito.
 
-AVISO: Formhaven pertenece a una empresa neerlandesa y guarda los envíos en servidores en Alemania, pero cada envío pasa dos veces por Cloudflare: una vez de camino a Formhaven, porque Cloudflare protege a Formhaven contra ataques, y otra cuando Cloudflare envía el correo con los campos rellenados. Cloudflare es una empresa estadounidense, así que Formhaven se apoya para ello en el EU-US Data Privacy Framework. Ese marco está impugnado ante el Tribunal de Justicia de la UE, y sus dos predecesores (Safe Harbor y Privacy Shield) fueron anulados. Si necesitas formularios que cumplan con el RGPD, [ponte en contacto conmigo](mailto:joost@vdschee.nl).
+Formhaven pertenece a una empresa neerlandesa y guarda los envíos en servidores en Alemania. Los envíos no pasan por ninguna empresa estadounidense, ni siquiera en tránsito: el tráfico va por bunny.net (Eslovenia, solo enrutamiento europeo) y los correos de notificación los envía Scaleway (París). Consulta la [lista de subencargados](https://formhaven.net/legal/subprocessors).
 
 ¡Feliz programación!
