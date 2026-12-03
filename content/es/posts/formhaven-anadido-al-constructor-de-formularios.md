@@ -8,6 +8,6 @@ El [constructor de formularios](/es/complementos/form-builder/) siempre necesita
 
 Formhaven cuesta 1 € por formulario al mes (0,50 € a partir del formulario 11), con un mínimo de 5 € al mes por 5 formularios y 5.000 envíos. No hay plan gratuito, pero puedes probarlo 14 días sin tarjeta de crédito.
 
-Formhaven pertenece a una empresa neerlandesa y guarda los envíos en servidores en Alemania. Los envíos no pasan por ninguna empresa estadounidense, ni siquiera en tránsito: el tráfico va por bunny.net (Eslovenia, solo enrutamiento europeo) y los correos de notificación los envía Scaleway (París). Consulta la [lista de subencargados](https://formhaven.net/legal/subprocessors).
+Y un extra: Formhaven pertenece a una empresa neerlandesa y guarda los envíos en servidores en Alemania. Los envíos no pasan por ninguna empresa estadounidense, ni siquiera en tránsito: el tráfico va por bunny.net (Eslovenia, solo enrutamiento europeo) y los correos de notificación los envía Scaleway (París). Consulta la [lista de subencargados](https://formhaven.net/legal/subprocessors). En resumen: Formhaven es seguro de usar en la UE.
 
 ¡Feliz programación!

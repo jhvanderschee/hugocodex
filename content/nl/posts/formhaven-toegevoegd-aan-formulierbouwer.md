@@ -8,6 +8,6 @@ De [formulierbouwer](/nl/uitbreidingen/form-builder/) had altijd CloudCannon of 
 
 Formhaven kost €1 per formulier per maand (€0,50 vanaf het 11e formulier), met een minimum van €5 per maand voor 5 formulieren en 5.000 inzendingen. Er is geen gratis abonnement, maar je kunt het 14 dagen proberen zonder creditcard.
 
-Formhaven is van een Nederlands bedrijf en slaat inzendingen op servers in Duitsland op. Inzendingen komen bij geen enkel Amerikaans bedrijf langs, ook niet onderweg: verkeer loopt via bunny.net (Slovenië, alleen Europese routering) en notificatiemails worden verstuurd door Scaleway (Parijs). Zie de [lijst met subverwerkers](https://formhaven.net/legal/subprocessors).
+En een bonus: Formhaven is van een Nederlands bedrijf en slaat inzendingen op servers in Duitsland op. Inzendingen komen bij geen enkel Amerikaans bedrijf langs, ook niet onderweg: verkeer loopt via bunny.net (Slovenië, alleen Europese routering) en notificatiemails worden verstuurd door Scaleway (Parijs). Zie de [lijst met subverwerkers](https://formhaven.net/legal/subprocessors). Kortom: Formhaven is veilig te gebruiken in de EU.
 
 Veel programmeerplezier!
