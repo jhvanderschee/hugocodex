@@ -29,6 +29,7 @@
     <link rel="apple-touch-icon" href="/img/icon-192x192.png">
     
     <link rel="canonical" href="{{ $canonical }}">
+    {{ if $m.noindex }}<meta name="robots" content="noindex, follow">{{ end }}
     {{- /* Alternates for every language this page exists in, including itself.
            x-default points at the default language (the one served without a
            URL prefix), so search engines know which version to show by default. */ -}}

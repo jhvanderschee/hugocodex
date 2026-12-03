@@ -1,5 +1,6 @@
 ---
 title: Een uitgebreidere templating-/layoutstrategie?
+author: Fenix
 date: 2024-02-26
 ---
 

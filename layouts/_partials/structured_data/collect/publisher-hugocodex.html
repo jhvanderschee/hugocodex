@@ -1,0 +1,15 @@
+{{- /* Hugo Codex is published by a person, not a company: the /#organization node is a Person
+       (organization.type: Person in structured_data.yml). This adds what a Person has and the core's
+       organization entity does not read, from `publisher:` in the yml: job_title, alumni_of, image,
+       works_for {name, url}. The core keeps these only where the node is in full (full_entities_on). */ -}}
+{{- $c := .sd.publisher | default dict -}}
+{{- $o := dict -}}
+{{- with $c.job_title -}}{{- $o = merge $o (dict "jobTitle" .) -}}{{- end -}}
+{{- with $c.alumni_of -}}{{- $o = merge $o (dict "alumniOf" (dict "@type" "CollegeOrUniversity" "name" .)) -}}{{- end -}}
+{{- with $c.image -}}{{- $o = merge $o (dict "image" (partial "structured_data/image.html" (dict "src" . "caption" ($.sd.organization.name | default site.Title)))) -}}{{- end -}}
+{{- with $c.works_for -}}
+  {{- $w := dict "@type" "Organization" "name" .name -}}
+  {{- with .url -}}{{- $w = merge $w (dict "url" .) -}}{{- end -}}
+  {{- $o = merge $o (dict "worksFor" $w) -}}
+{{- end -}}
+{{- return dict "organization" $o -}}

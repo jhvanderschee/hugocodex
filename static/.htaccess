@@ -1,0 +1,3 @@
+# the .md version of every page and llms.txt (see tools/structured-data-documentation.md)
+AddType text/markdown .md
+AddCharset utf-8 .md .txt

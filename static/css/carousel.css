@@ -10,5 +10,5 @@
 .carousel ol li {list-style: none; padding: 0 5px;}
 .carousel ol li a {display: block; height: 10px; width: 10px; border: 2px solid white; background: transparent; border-radius: 100%;}
 .carousel ol li.selected a {background: white;}
-.carousel .prev, .carousel .next {display: none; user-select:none; cursor: pointer; font-size: 50px; color: white; position: absolute; left: 0; padding: 15px 15px 30px; top: 50%; transform: translateY(-50%); z-index: 9; line-height: 0;}
+.carousel .prev, .carousel .next {display: none; user-select:none; cursor: pointer; font-size: 50px; color: white; position: absolute; left: 0; padding: 15px 15px 30px; top: 50%; transform: translateY(-50%); z-index: 9; line-height: 0; background: none; border: 0; border-radius: 0; width: auto; height: auto; font-family: inherit; font-weight: normal;}
 .carousel .next {left: auto; right: 0;}

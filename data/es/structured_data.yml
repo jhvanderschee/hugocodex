@@ -1,0 +1,67 @@
+# The schema.org JSON-LD of every page, /llms.txt, /llms-full.txt, /meta.json and the .md version of every
+# page (layouts/_partials/structured_data/, see tools/structured-data-documentation.md).
+# Leave out what has no source: never an empty string or a made-up value.
+
+# Hugo Codex is published by Joost van der Schee as a person: the publisher node (/#organization) is a Person.
+organization:
+  type: Person
+  name: Joost van der Schee
+  description: Joost van der Schee es desarrollador web en Usecue. Junto con Fenix mantiene Hugo Codex, una colección gratuita de complementos, lecciones y artículos sobre Hugo para desarrolladores front-end.
+  knows_language: [en, nl]
+  knows_about: [Hugo, Static site generators, Web development]
+  same_as:
+    - https://github.com/jhvanderschee
+    - https://twitter.com/jhvanderschee
+    - https://www.linkedin.com/in/joost-van-der-schee-4b26682/
+
+# what a Person has besides (collect/publisher-hugocodex.html)
+publisher:
+  job_title: Desarrollador web
+  alumni_of: Universidad Tecnológica de Delft
+  image: https://www.usecue.com/uploads/joost.jpg
+  works_for:
+    name: Usecue
+    url: https://www.usecue.com/
+
+# pages with the publisher in full (elsewhere: @id, @type, name, url)
+full_entities_on: [/es/, /es/acerca-de/]
+
+fallbacks:
+  llms_description: Hugo Codex es un recurso gratuito para desarrolladores front-end que quieren crear sitios web con Hugo, el generador de sitios estáticos. Ofrece una serie de lecciones para empezar que construye un sitio desde cero, complementos documentados (un generador de formularios, tienda online, consentimiento de cookies, búsqueda, lightbox, carruseles, shortcodes de vídeo y más) cuyo código se puede reutilizar libremente, y un blog sobre Hugo. El propio sitio es una demostración del código que presenta. Lo hacen Joost van der Schee y Fenix, y está disponible en inglés, español y neerlandés.
+
+# the cart, checkout and payment pages of the demo webshop
+exclude: [/es/donar/cart/, /es/donar/checkout/, /es/donar/paylink/]
+
+page_types:
+  posts:
+    entity: article
+    type: BlogPosting
+  getting-started:
+    entity: article
+    type: TechArticle
+  add-ons:
+    entity: article
+    type: TechArticle
+
+pages:
+  /es/:
+    about: [website]
+  /es/acerca-de/:
+    type: AboutPage
+    about: [website]
+
+mappings:
+  # a post by someone else has `author: <name>`; a name that is not in persons gets no author
+  author_from: author
+  default_author: joost
+  # headings out of a description made from the summary ("Introduction Forms are ..." -> "Forms are ...")
+  description_strip: (?s)<h[1-6][^>]*>.*?</h[1-6]>
+
+collectors:
+  publisher-hugocodex: all
+
+# is_organization: author links go to the publisher node (/#organization), which is Joost
+persons:
+  - id: joost
+    name: Joost van der Schee
+    is_organization: true

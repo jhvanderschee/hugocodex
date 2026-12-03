@@ -1,0 +1,27 @@
+{{- /* The pages of llms.txt, llms-full.txt and meta.json of the current language, in groups: [{title, pages}].
+       Only pages with an index.md (output format markdown) that are not noindex (page-meta). Groups: the home
+       page and the other pages, then getting-started (in lesson order), add-ons (by title) and the blog
+       (newest first), each with its section page first. */ -}}
+{{- $ok := slice -}}
+{{- range site.Pages -}}
+  {{- if and .RelPermalink (.OutputFormats.Get "markdown") (not (partial "structured_data/page-meta.html" .).noindex) -}}
+    {{- $ok = $ok | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $sections := slice "getting-started" "add-ons" "posts" -}}
+{{- $pages := slice -}}
+{{- range $ok -}}
+  {{- if not (or .IsHome (in $sections .Section)) -}}{{- $pages = $pages | append . -}}{{- end -}}
+{{- end -}}
+{{- $groups := slice (dict "title" (T "llms_pages") "pages" (slice site.Home | append (sort $pages "Title"))) -}}
+{{- range $sections -}}
+  {{- with site.GetPage (printf "/%s" .) -}}
+    {{- $list := slice -}}
+    {{- $children := .RegularPages -}}
+    {{- if eq .Section "add-ons" -}}{{- $children = sort $children "Title" -}}{{- end -}}
+    {{- if eq .Section "posts" -}}{{- $children = sort $children "Date" "desc" -}}{{- end -}}
+    {{- range (slice .) | append $children -}}{{- if in $ok . -}}{{- $list = $list | append . -}}{{- end -}}{{- end -}}
+    {{- with $list -}}{{- $groups = $groups | append (dict "title" (index . 0).Title "pages" .) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $groups -}}

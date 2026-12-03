@@ -1,6 +1,8 @@
 ---
 title: Home
 layout: home
+meta:
+  description: "Hugo, the website framework that is super fast, because fast is simply better."
 ---
 
 # Hugo, the website framework that is super fast
@@ -18,4 +20,4 @@ This site is created by Fenix & Joost. It is a [showcase](https://github.com/jhv
 
 ### Powered by
 
-<img src="/img/usecuecms.png" alt="Usecue CMS logo" height="84" onclick="window.open('http://cms.usecue.com');" /><img src="/img/github.png" alt="Github logo"  class="poweredby" height="104" onclick="window.open('http://github.com');" />
+<a href="https://cms.usecue.com" target="_blank" rel="noopener"><img src="/img/usecuecms.png" alt="Usecue CMS logo" height="84" /></a><a href="https://github.com" target="_blank" rel="noopener"><img src="/img/github.png" alt="Github logo" class="poweredby" height="104" /></a>

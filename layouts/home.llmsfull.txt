@@ -1,0 +1,15 @@
+{{- /* /llms-full.txt: the text of every page of llms.txt in one file, each as its index.md (llms/page.html) */ -}}
+{{- $sd := partial "structured_data/config.html" . -}}
+{{- $fb := $sd.fallbacks | default dict -}}
+# {{ site.Title }}
+{{ with $fb.llms_description | default $fb.description }}
+> {{ . }}
+{{ end }}
+{{- range partial "llms/pages.html" . }}
+{{- range .pages }}
+
+---
+
+{{ partial "llms/page.html" . }}
+{{- end }}
+{{- end }}

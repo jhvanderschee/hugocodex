@@ -9,9 +9,9 @@
     </ul>
     <ol>
       {{ range $index, $page := hugo.Data.carousel.images }}
-        <li><a href="#c10_slide{{ add $index 1 }}"></a></li>
+        <li><a href="#c10_slide{{ add $index 1 }}" aria-label="Slide {{ add $index 1 }}"></a></li>
       {{ end }}
     </ol>
-    <div class="prev">&lsaquo;</div>
-    <div class="next">&rsaquo;</div>
+    <button type="button" class="prev" aria-label="Previous slide">&lsaquo;</button>
+    <button type="button" class="next" aria-label="Next slide">&rsaquo;</button>
 </div>

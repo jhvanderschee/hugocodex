@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', function() {
       //setInterval for autoplay
       if(carousel.getAttribute('duration')) {
         setInterval(function(){ 
-          if (ele != document.querySelector(".auto-carousel:hover ul") && ele.classList.contains('interacted')==false) {
+          if (ele != document.querySelector(".auto-carousel:hover ul") && ele.classList.contains('interacted')==false && !carousel.contains(document.activeElement)) {
             nextarrow.click();
           }
         }, carousel.getAttribute('duration'));

@@ -1,5 +1,6 @@
 ---
 title: Usar 'page' en shortcodes - cuidado con la caché
+author: Fenix
 translationKey: using-page-in-shortcodes-cache-issue-be-aware-off
 date: "2023-11-08"
 ---

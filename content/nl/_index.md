@@ -1,6 +1,8 @@
 ---
 title: Home
 layout: home
+meta:
+  description: "Hugo, het website framework dat razendsnel is, want snel is gewoon beter."
 ---
 
 # Hugo, het website framework dat razendsnel is
@@ -18,4 +20,4 @@ Deze site is gemaakt door Fenix & Joost. Het is een [etalage](https://github.com
 
 ### Mogelijk gemaakt door
 
-<img src="/img/usecuecms.png" alt="Usecue CMS logo" height="84" onclick="window.open('http://cms.usecue.com');" /><img src="/img/github.png" alt="Github logo"  class="poweredby" height="104" onclick="window.open('http://github.com');" />
+<a href="https://cms.usecue.com" target="_blank" rel="noopener"><img src="/img/usecuecms.png" alt="Usecue CMS logo" height="84" /></a><a href="https://github.com" target="_blank" rel="noopener"><img src="/img/github.png" alt="Github logo" class="poweredby" height="104" /></a>

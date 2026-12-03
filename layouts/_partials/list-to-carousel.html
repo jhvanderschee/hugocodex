@@ -15,10 +15,10 @@
   {{- $items = print $items `</ul>` -}}
   {{- $indicators := `<ol>` -}}
   {{- range $i,$li := $listItems -}}
-    {{- $indicators = print $indicators `<li><a href="#c` $index `_slide` $i `"></a></li>` -}}
+    {{- $indicators = print $indicators `<li><a href="#c` $index `_slide` $i `" aria-label="Slide ` (add $i 1) `"></a></li>` -}}
   {{- end -}}
   {{- $indicators = print $indicators `</ol>` -}}
-  {{- $replacement := print `<div id="carousel_` $index `" class="auto-carousel" duration="` $duration `">` $items $indicators `<div class="prev">&lsaquo;</div><div class="next">&rsaquo;</div></div>` -}}
+  {{- $replacement := print `<div id="carousel_` $index `" class="auto-carousel" duration="` $duration `">` $items $indicators `<button type="button" class="prev" aria-label="Previous slide">&lsaquo;</button><button type="button" class="next" aria-label="Next slide">&rsaquo;</button></div>` -}}
   {{- $content = replace $content . $replacement -}}
 {{- end -}}
 {{- $content | safeHTML -}}

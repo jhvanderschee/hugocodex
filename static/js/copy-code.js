@@ -5,6 +5,8 @@
     pres.forEach(pre => {
         const button = document.createElement("button");
         button.classList.add("copy-code");
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy code");
         pre.appendChild(button);
         pre.insertBefore(button, pre.firstChild);
         button.addEventListener("click", () => {

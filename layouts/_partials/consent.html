@@ -24,7 +24,7 @@
     }
 </style>
 <div id="consent-notice"><span>We would like to use <a class="manage-consent" href="#manage-consent">third party code</a> to improve the functionality of this website.</span><button class="btn manage-consent">Manage preferences</button><button class="btn deny-consent">Deny</button><button class="btn approve-consent">Allow</button></div>
-<div id="consent-overlay">
+<div id="consent-overlay" role="dialog" aria-modal="true" aria-label="Cookie preferences">
     <div>
         {{ range $index, $item := hugo.Data.consent.items }}
             <div>
@@ -82,11 +82,31 @@
         });
         acceptSomeConsentScripts(consentValue);
     }
+    function setConsentScrollPadding() {
+        var notice = document.getElementById('consent-notice');
+        document.documentElement.style.scrollPaddingBottom = notice.offsetHeight ? notice.offsetHeight + 'px' : '';
+    }
+    var consentOpener = null;
+    function toggleConsentOverlay(open) {
+        var overlay = document.getElementById('consent-overlay');
+        overlay.classList.toggle('active', open);
+        Array.prototype.forEach.call(document.body.children, function(el) {
+            if (el !== overlay && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE') el.inert = open;
+        });
+        if (open) {
+            consentOpener = document.activeElement;
+            overlay.querySelector('input:not([disabled]), button').focus();
+        } else if (consentOpener) {
+            if (document.body.contains(consentOpener) && consentOpener.offsetParent) consentOpener.focus();
+            consentOpener = null;
+        }
+    }
     function acceptSomeConsentScripts(consentValue) {
         setConsentInputs(consentValue);
         createCookie('consent-settings',consentValue,31);
         document.getElementById('consent-notice').style.display = 'none';
-        document.getElementById('consent-overlay').classList.remove('active');
+        setConsentScrollPadding();
+        toggleConsentOverlay(false);
         loadConsentScripts(consentValue);
     }
     function loadConsentScripts(consentValue) {
@@ -129,11 +149,14 @@
         loadConsentScripts(consentValue);
     } else {
         document.getElementById('consent-notice').style.display = 'block';
+        setConsentScrollPadding();
+        window.addEventListener('resize', setConsentScrollPadding);
     }
     var elements = document.querySelectorAll('.manage-consent');
     elements.forEach(function(el) {
-        el.addEventListener("click",function() {
-            document.getElementById('consent-overlay').classList.toggle('active');
+        el.addEventListener("click",function(e) {
+            e.preventDefault();
+            toggleConsentOverlay(!document.getElementById('consent-overlay').classList.contains('active'));
         });
     });
     var elements = document.querySelectorAll('.deny-consent');
@@ -154,8 +177,11 @@
     });
     document.getElementById("consent-overlay").addEventListener("click",function(e) {
         if (!document.querySelector("#consent-overlay > div").contains(e.target)){
-            this.classList.toggle('active');
+            toggleConsentOverlay(false);
         }
+    });
+    document.addEventListener("keydown",function(e) {
+        if (e.key === 'Escape' && document.getElementById('consent-overlay').classList.contains('active')) toggleConsentOverlay(false);
     });
 </script>
 

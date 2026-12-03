@@ -54,13 +54,54 @@ languages:
       products: doneren/:contentbasename
       simple-products: simple-doneren/:contentbasename
 
+# /llms.txt, /llms-full.txt, /meta.json (per language) and an index.md next to every page (its text as
+# Markdown), all fed by the meta chain of layouts/_partials/structured_data/ (see
+# tools/structured-data-documentation.md)
 outputFormats:
   simple:
     baseName: /simple/index
     mediaType: text/html
     permalinkable: true
+  llms:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+    notAlternative: true
+  llmsfull:
+    mediaType: text/plain
+    baseName: llms-full
+    isPlainText: true
+    notAlternative: true
+  metajson:
+    mediaType: application/json
+    baseName: meta
+    isPlainText: true
+    notAlternative: true
+  markdown:
+    mediaType: text/markdown
+    baseName: index
+    isPlainText: true
+    rel: alternate
 outputs:
   home:
     - html
     - rss
     - json
+    - llms
+    - llmsfull
+    - metajson
+    - markdown
+  section:
+    - html
+    - rss
+    - markdown
+  page:
+    - html
+    - markdown
+
+# no index.md for the webshop's cart/checkout/payment pages, the search pages, the breadcrumb test pages
+# (branches) and the product pages of the simple webshop (the same products as /donate/)
+cascade:
+  - outputs: [html]
+    target:
+      path: "{/cart,/checkout,/paylink,/search,/search-google,/branches,/branches/**,/simple-products/**}"

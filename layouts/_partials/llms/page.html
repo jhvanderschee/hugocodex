@@ -1,0 +1,92 @@
+{{- /* The text of a page as Markdown, for its index.md (layouts/home|section|page.markdown.md) and llms-full.txt:
+       a header from page-meta (title, description, url, date, author, the page in other languages), then the
+       source Markdown. Shortcodes: youtube and vimeo become a link to the video; carousel, image-gallery, cart,
+       checkout and usecue-payment go. Shortcodes shown as an example (with comment marks inside the brackets) stay as text. Outside code:
+       [expand] markers, html comments, scripts, images and other tags go, <a> becomes a Markdown link, <br> a
+       line break, and links to the site become absolute. Code (fenced blocks and inline code) is left as it is.
+       A pure return function: it prints nothing, so a plain-text output never gets HTML-escaped text. */ -}}
+{{- $p := . -}}
+{{- $m := partial "structured_data/page-meta.html" . -}}
+{{- $sd := partial "structured_data/config.html" . -}}
+{{- $root := strings.TrimSuffix "/" site.BaseURL -}}
+
+{{- $body := .RawContent -}}
+{{- /* shortcode examples: out of the way of the shortcode rules below, back at the end */ -}}
+{{- $body = replaceRE `\{\{([<%])/\*\s*(.*?)\s*\*/([>%])\}\}` "@@SCO${1}@@ ${2} @@SCC${3}@@" $body -}}
+{{- $body = replaceRE `\{\{<\s*youtube\s+(?:id=)?"?([\w-]+)"?\s*>\}\}` (printf "[YouTube %s](https://www.youtube.com/watch?v=${1})" (T "llms_video")) $body -}}
+{{- $body = replaceRE `\{\{<\s*vimeo\s+(?:id=)?"?(\d+)"?\s*>\}\}` (printf "[Vimeo %s](https://vimeo.com/${1})" (T "llms_video")) $body -}}
+{{- $body = replaceRE `\{\{[<%]\s*/?\s*[\w-]+[^}]*[>%]\}\}` "" $body -}}
+{{- $body = replace (replace (replace (replace $body "@@SCO<@@" "{{<") "@@SCC>@@" ">}}") "@@SCO%@@" "{{%") "@@SCC%@@" "%}}" -}}
+
+{{- /* outside code only: fenced blocks are the odd parts of a split on ```, inline code the odd parts of a
+       split on ` */ -}}
+{{- $parts := split $body "```" -}}
+{{- $out := slice -}}
+{{- range $i, $part := $parts -}}
+  {{- if modBool $i 2 -}}
+    {{- $part = replaceRE `(?m)^[ \t]*\[/?expand\][ \t]*$` "" $part -}}
+    {{- $part = replaceRE `(?s)<!--.*?-->` "" $part -}}
+    {{- $part = replaceRE `(?is)<(script|style|form)\b.*?</(script|style|form)>` "" $part -}}
+    {{- $bits := split $part "`" -}}
+    {{- $b := slice -}}
+    {{- range $j, $bit := $bits -}}
+      {{- if modBool $j 2 -}}
+        {{- $bit = replaceRE `(?is)<a\s[^>]*href="(#[^"]*)?"[^>]*>(.*?)</a>` "${2}" $bit -}}
+        {{- $bit = replaceRE `(?is)<a\s[^>]*href="([^"]+)"[^>]*>(.*?)</a>` "[${2}](${1})" $bit -}}
+        {{- $bit = replaceRE `(?i)\n?[ \t]*<br\s*/?>[ \t]*\n?` "\n" $bit -}}
+        {{- $bit = replaceRE `(?i)</?(?:a|img|div|span|p|input|label|button|section|iframe)\b[^>]*>` "" $bit -}}
+        {{- $bit = replaceRE `\]\(/` (printf "](%s/" $root) $bit -}}
+      {{- end -}}
+      {{- $b = $b | append $bit -}}
+    {{- end -}}
+    {{- $part = delimit $b "`" -}}
+  {{- end -}}
+  {{- $out = $out | append $part -}}
+{{- end -}}
+{{- $body = delimit $out "```" -}}
+{{- $body = replaceRE `(?m)[ \t]+$` "" $body -}}
+{{- $body = replaceRE `(?:[ \t]*\n){3,}` "\n\n" $body | strings.TrimSpace -}}
+
+{{- /* a section: its pages, as the section page lists them */ -}}
+{{- if and $p.IsSection (not $p.IsHome) -}}
+  {{- $t := slice -}}
+  {{- range $p.RegularPages -}}
+    {{- $pm := partial "structured_data/page-meta.html" . -}}
+    {{- $u := .Permalink -}}{{- with .OutputFormats.Get "markdown" -}}{{- $u = .Permalink -}}{{- end -}}
+    {{- $line := printf "- [%s](%s)" (.Title | plainify | htmlUnescape) $u -}}
+    {{- with $pm.description -}}{{- $line = printf "%s: %s" $line (truncate 200 . | htmlUnescape) -}}{{- end -}}
+    {{- $t = $t | append $line -}}
+  {{- end -}}
+  {{- with $t -}}{{- $body = printf "%s\n\n%s" $body (delimit . "\n") | strings.TrimSpace -}}{{- end -}}
+{{- end -}}
+
+{{- /* header: title, description, url, date, author, the page in other languages. A body that opens with
+       an h1 (the home pages) gives the title: the page's own title is then only a label such as "Home". */ -}}
+{{- $title := $p.Title | plainify | htmlUnescape -}}
+{{- with findRESubmatch `^# ([^\n]+)\n` $body 1 -}}
+  {{- $title = index (index . 0) 1 -}}
+  {{- $body = strings.TrimSpace (substr $body (len (index (index . 0) 0))) -}}
+{{- end -}}
+{{- $head := slice (printf "# %s" $title) "" -}}
+{{- with $m.description -}}{{- $head = $head | append (printf "> %s" .) "" -}}{{- end -}}
+{{- $head = $head | append (printf "URL: %s" $m.url) -}}
+{{- with $m.date_published -}}{{- $head = $head | append (printf "%s: %s" (T "llms_published") (substr . 0 10)) -}}{{- end -}}
+{{- $pt := index ($sd.page_types | default dict) $p.Section | default dict -}}
+{{- if and $p.IsPage (eq $pt.entity "article") -}}
+  {{- $map := $sd.mappings | default dict -}}
+  {{- $names := slice -}}
+  {{- with $map.author_from -}}{{- with index $p.Params . -}}{{- $names = cond (reflect.IsSlice .) . (slice .) -}}{{- end -}}{{- end -}}
+  {{- if not $names -}}
+    {{- $id := $map.default_author -}}
+    {{- range $sd.persons -}}{{- if eq .id $id -}}{{- $names = slice .name -}}{{- end -}}{{- end -}}
+  {{- end -}}
+  {{- with $names -}}{{- $head = $head | append (printf "%s: %s" (T "llms_author") (delimit . ", ")) -}}{{- end -}}
+{{- end -}}
+{{- $tr := slice -}}
+{{- range $p.Translations -}}
+  {{- $label := .Language.Label -}}
+  {{- with .OutputFormats.Get "markdown" -}}{{- $tr = $tr | append (printf "[%s](%s)" $label .Permalink) -}}{{- end -}}
+{{- end -}}
+{{- with $tr -}}{{- $head = $head | append (printf "%s: %s" (T "llms_translations") (delimit . ", ")) -}}{{- end -}}
+
+{{- return printf "%s\n\n%s\n" (delimit $head "\n") $body -}}

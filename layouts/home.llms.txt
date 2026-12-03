@@ -1,0 +1,23 @@
+{{- /* /llms.txt (per language): what the site is (fallbacks.llms_description in data/<lang>/structured_data.yml)
+       and every page, each linked to its Markdown version (index.md) with its description from page-meta */ -}}
+{{- $sd := partial "structured_data/config.html" . -}}
+{{- $fb := $sd.fallbacks | default dict -}}
+# {{ site.Title }}
+{{ with $fb.llms_description | default $fb.description | default site.Params.description }}
+> {{ . }}
+{{ end }}
+{{- range partial "llms/pages.html" . }}
+## {{ .title }}
+
+{{ range .pages -}}
+{{- $m := partial "structured_data/page-meta.html" . -}}
+- [{{ .Title | plainify | htmlUnescape }}]({{ (.OutputFormats.Get "markdown").Permalink }}){{ with $m.description }}: {{ truncate 200 . | htmlUnescape }}{{ end }}
+{{ end }}
+{{- end }}
+## {{ T "llms_optional" }}
+
+- [{{ T "llms_full" }}]({{ .Permalink }}llms-full.txt)
+- [{{ T "llms_meta" }}]({{ .Permalink }}meta.json)
+{{- range .Translations }}
+- [{{ .Language.Label }}]({{ .Permalink }}llms.txt)
+{{- end }}

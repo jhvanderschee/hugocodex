@@ -21,7 +21,8 @@
 }
   
 * {padding: 0; margin: 0;}
-html {overflow-y: scroll; font-size: 16px; scroll-behavior: smooth;}
+html {overflow-y: scroll; font-size: 16px; scroll-behavior: smooth; scroll-padding-top: 3.5rem;}
+:focus-visible {outline-offset: 3px;}
 body {background: #333; font-family: 'Open Sans'; color: #666666; font-size: 0.8rem; line-height: 1.45;}
 a {color: rgb(247, 44, 114); text-decoration: none; cursor: pointer;}
 a.gray {color: #666666; text-decoration: underline;}
@@ -36,6 +37,7 @@ a.gray {color: #666666; text-decoration: underline;}
 #navigation ul li {list-style: none;}
 #navigation .brand img {display: inline-block; height: 2rem; vertical-align: middle;}
 #navigation .brand {font-size: 1.05rem; color: #666666; padding: 0.25rem 0.9rem 0.25rem 0;}
+#navigation .brand:focus-visible {outline-offset: -3px;}
 #navigation ul li a {display: block; color: #666666; text-decoration: none; padding: 0.25rem 0.9rem;}
 #navigation .brand:hover, #navigation ul li a:hover, #navigation ul li.active a {color: rgb(247, 44, 114);}
 #navigation ul li svg {height: 1rem; fill: #777; position: relative; top: 0.0625rem;}
@@ -162,7 +164,7 @@ table a {color: #666666; text-decoration: underline; text-decoration-color: rgba
 #footer a {color: #aaa; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.2);}
 #footer a:hover {text-decoration: underline;}
 #footer img {cursor: pointer; height: 6.5rem; opacity: 0.45; display: inline-block; vertical-align: middle;}
-#footer img:first-child {margin-right: 0.8rem; margin-top: 0.15rem; height: 4.9rem;}
+#footer p > a:first-child > img {margin-right: 0.8rem; margin-top: 0.15rem; height: 4.9rem;}
 
 @media (max-width: 55rem) {
     .threecols .col {width: 47.5%;}

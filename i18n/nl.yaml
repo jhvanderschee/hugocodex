@@ -118,3 +118,21 @@ Results_for:
 
 signature:
   other: Fenix & Joost
+
+# llms.txt and the .md version of every page (layouts/_partials/llms/)
+llms_pages:
+  other: Pagina's
+llms_published:
+  other: Gepubliceerd
+llms_author:
+  other: Auteur
+llms_translations:
+  other: In andere talen
+llms_optional:
+  other: Optioneel
+llms_full:
+  other: De tekst van elke pagina in één bestand
+llms_meta:
+  other: Alle pagina's met hun metadata, als JSON
+llms_video:
+  other: video

@@ -114,3 +114,21 @@ Results_for:
 
 signature:
   other: Fenix
+
+# llms.txt and the .md version of every page (layouts/_partials/llms/)
+llms_pages:
+  other: Páginas
+llms_published:
+  other: Publicado
+llms_author:
+  other: Autor
+llms_translations:
+  other: En otros idiomas
+llms_optional:
+  other: Opcional
+llms_full:
+  other: El texto de todas las páginas en un solo archivo
+llms_meta:
+  other: Todas las páginas con sus metadatos, en JSON
+llms_video:
+  other: vídeo

@@ -1,5 +1,6 @@
 ---
 title: Hugo debuggen
+author: Fenix
 translationKey: debugging-hugo
 date: 2022-10-05
 ---

@@ -1,5 +1,6 @@
 ---
 title: ¿Una estrategia más elaborada de plantillas / diseños?
+author: Fenix
 date: 2024-02-26
 ---
 

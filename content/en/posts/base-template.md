@@ -1,5 +1,6 @@
 ---
 title: A more elaborate templating/layouts strategy
+author: Fenix
 date: 2024-02-26
 ---
 

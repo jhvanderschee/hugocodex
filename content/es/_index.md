@@ -1,6 +1,8 @@
 ---
 title: Home
 layout: home
+meta:
+  description: "Hugo, que es súper rápido, porque rápido es simplemente mejor."
 ---
 
 # Hugo, el framework web que es súper rápido
@@ -20,4 +22,4 @@ Es un [escaparate](https://github.com/jhvanderschee/hugocodex) de sus propios sc
 
 ### Funciona con
 
-<img src="/img/usecuecms.png" alt="Usecue CMS logo" height="84" onclick="window.open('http://cms.usecue.com');" /><img src="/img/github.png" alt="Github logo"  class="poweredby" height="104" onclick="window.open('http://github.com');" />
+<a href="https://cms.usecue.com" target="_blank" rel="noopener"><img src="/img/usecuecms.png" alt="Usecue CMS logo" height="84" /></a><a href="https://github.com" target="_blank" rel="noopener"><img src="/img/github.png" alt="Github logo" class="poweredby" height="104" /></a>

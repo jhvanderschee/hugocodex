@@ -1,0 +1,20 @@
+{{- /* /meta.json: the site, its organization and every page of llms.txt with its meta from page-meta */ -}}
+{{- $sd := partial "structured_data/config.html" . -}}
+{{- $fb := $sd.fallbacks | default dict -}}
+{{- $site := dict "name" site.Title "url" site.Home.Permalink "language" site.Language.Lang "llms" (printf "%sllms.txt" site.Home.Permalink) "llms_full" (printf "%sllms-full.txt" site.Home.Permalink) -}}
+{{- with $fb.llms_description | default $fb.description -}}{{- $site = merge $site (dict "description" .) -}}{{- end -}}
+{{- $pages := slice -}}
+{{- range partial "llms/pages.html" . -}}
+  {{- $group := .title -}}
+  {{- range .pages -}}
+    {{- $m := partial "structured_data/page-meta.html" . -}}
+    {{- $o := dict "url" $m.url "title" $m.title "name" $m.name "group" $group "markdown" (.OutputFormats.Get "markdown").Permalink -}}
+    {{- with $m.headline -}}{{- $o = merge $o (dict "headline" .) -}}{{- end -}}
+    {{- with $m.description -}}{{- $o = merge $o (dict "description" .) -}}{{- end -}}
+    {{- with $m.image -}}{{- $o = merge $o (dict "image" (partial "structured_data/url.html" .)) -}}{{- end -}}
+    {{- with $m.date_published -}}{{- $o = merge $o (dict "date_published" .) -}}{{- end -}}
+    {{- with $m.date_modified -}}{{- $o = merge $o (dict "date_modified" .) -}}{{- end -}}
+    {{- $pages = $pages | append $o -}}
+  {{- end -}}
+{{- end -}}
+{{- jsonify (dict "noHTMLEscape" true "indent" "  ") (dict "site" $site "pages" $pages) -}}

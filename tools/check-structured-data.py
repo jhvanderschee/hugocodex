@@ -3,15 +3,15 @@
 
 Usage: tools/check-structured-data.py <public dir> --base <site url> [--skip dir,dir]
 
-Per Hugo page (an index.html with a <meta name="description"> and a canonical link, so not the static
-extras; --skip leaves out top-level folders that are not part of the Hugo site):
+Per Hugo page (an index.html with a <meta name="description"> and a canonical link to itself, so not the
+static extras or another rendering of a page; --skip leaves out top-level folders that are not part of the Hugo site):
 exactly one ld+json script, valid JSON with @context and @graph, unique @ids, every
 {"@id": ...} reference resolves to a node in the graph (nested nodes with an @id count),
 no empty strings, no "<no value>" / "map[" / "%!" leaks, no relative urls. Also: every link to
 the site in llms.txt and llms-full.txt (per language) points to a file that was built, and every
 index.md has its index.html. Exit 1 on problems.
 """
-import json, os, re, sys
+import json, os, re, sys, urllib.parse
 
 args = sys.argv[1:]
 if not args:
@@ -61,6 +61,11 @@ for dp, _, files in os.walk(root):
         head = html.split('</head>')[0]
         if '<meta name="description"' not in head or 'rel="canonical"' not in head:
             continue
+        # another rendering of a page (an extra output format) whose canonical points to that page
+        canon = re.search(r'rel="canonical" href="([^"]*)"', head)
+        own = base + '/' + (os.path.dirname(page) + '/' if os.path.dirname(page) else '')
+        if canon and canon.group(1) != own:
+            continue
         scripts = LD.findall(html)
         noindex = re.search(r'name="robots"[^>]*noindex', head)
         if page.startswith('404') or '/404/' in page or noindex:
@@ -101,7 +106,7 @@ for dp, _, files in os.walk(root):
         rel = os.path.relpath(p, root)
         if f in ('llms.txt', 'llms-full.txt') and not rel.startswith(skip):
             for u in re.findall(r'\]\((' + re.escape(base) + r'/[^)\s]*)\)', open(p, encoding='utf-8').read()):
-                path = u[len(base):].split('#')[0].split('?')[0]
+                path = urllib.parse.unquote(u[len(base):].split('#')[0].split('?')[0])
                 target = os.path.join(root, path.lstrip('/'))
                 if path.endswith('/'):
                     target = os.path.join(target, 'index.html')
