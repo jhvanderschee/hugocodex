@@ -1,14 +1,14 @@
 ---
-title: Form builder
+title: Constructor de formularios
 ---
 ### Introducción
 
-Los formularios son una de las partes más importantes de un sitio web. Abarcan desde simples formularios de contacto hasta formularios que gestionan pedidos completos de tiendas web o inscripciones a eventos. WordPress tiene soluciones de formularios muy populares, como 'Contact Form 7' y 'Gravity Forms', pero Hugo no. Para llenar este vacío hemos creado un constructor de formularios básico para Hugo.
+Los formularios son una de las partes más importantes de un sitio web. Abarcan desde simples formularios de contacto hasta formularios que gestionan pedidos completos de tiendas web o inscripciones a eventos. WordPress tiene soluciones de formularios muy populares, como 'Contact Form 7' y 'Gravity Forms', pero Hugo no. Para llenar este vacío he creado un constructor de formularios básico para Hugo.
 
 
 ### Cómo funciona
 
-El formulario utiliza HTML5. El formulario puede ser enviado por CloudCannon, Netlify o [Formhaven](https://formhaven.net/guides/hugo-contact-form). Formhaven funciona en cualquier hosting: crea un formulario en el panel de Formhaven y copia su ID en ‘formhaven_id’ (el destinatario se configura en Formhaven, así que ‘to’ no se usa). Puedes elegir entre mostrar marcadores de posición en las entradas o etiquetas encima. Hay dos campos especiales disponibles: un campo llamado 'nombre' (tipo 'texto') mostrará las casillas de entrada 'nombre' y 'apellido' en una línea. Un campo llamado 'dirección' (tipo 'texto') mostrará las casillas de entrada 'dirección', 'ciudad' y 'código postal'.
+El formulario utiliza HTML5. El formulario puede ser enviado por CloudCannon, Netlify o [Formhaven](https://formhaven.net/guides/hugo-contact-form). Formhaven funciona en cualquier hosting: crea un formulario en el panel de Formhaven y copia su ID en ‘formhaven_id’ (el destinatario se configura en Formhaven, así que ‘to’ no se usa). Puedes elegir entre mostrar marcadores de posición en las entradas o etiquetas encima. Hay dos campos especiales disponibles: un campo llamado 'name' (tipo 'text') mostrará las casillas de entrada 'nombre' y 'apellido' en una línea. Un campo llamado 'address' (tipo 'text') mostrará las casillas de entrada 'dirección', 'ciudad' y 'código postal'.
 
 Los formularios de Netlify y Formhaven reciben automáticamente un campo oculto contra el spam (un honeypot): los visitantes no lo ven, los bots lo rellenan y esos envíos se descartan.
 
